@@ -10,3 +10,5 @@ The highest pattern length is set to 30% of the sequence length `sequenceLength`
 * In the first strategy, called "one pattern repeated many times" (`OnePatternManyTimes`), there is only one pattern of length `patternLength`, but repeated as many times as possible without too much overlap. More precisely, the number of occurrences is set to  `floor(sequenceLength/patternLength * 2/3)`. For instance for a sequence of length 100, the pattern of length 30 is repeated twice, while the pattern of length 3 is repeated 20 times.
 * In the second strategy, called "many patterns repeated once" (hence two occurrences in total, or `ManyPatternsTwice`), the total number of patterns of a given length `patternLength` is equal to `floor(sequenceLength/patternLength * 1/3)`. For a sequence of length 100, there is 1 pattern of length 30 and 11 patterns of length 3.
 * Other strategies can be located between the two extreme strategies: for instance, for "many patterns repeated twice", there are fewer patterns than if they were repeated once, but they are repeated more often.
+
+Check the examples [here](https://github.com/olivierlar/PatMakr/wiki/Examples).
