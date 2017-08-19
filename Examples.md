@@ -24,3 +24,11 @@
    * For the second occurrence (first destination), we find another substring of length 3 and replace its content with the content from the source (`1 2 3`), for instance: `S = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 2 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 2 3 0`
    * Same for the third occurrence (second destination): `S = 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 2 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 2 3 0 0 0 0 0 0 0 0 1 2 3 0`
    * And so on. When all occurrences have been defined, we might obtain for instance: `S = 0 0 0 0 1 1 1 2 3 0 0 1 2 3 0 0 0 0 1 2 3 0 0 0 0 1 2 3 0 0 0 0 1 2 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 2 3 0 0 0 0 1 1 2 3 3 1 2 3 0 0 1 2 3 1 2 3 0 1 2 3 0 0 0 0 0 1 2 3 1 1 2 3 0 1 1 2 3 0 0 0 1 2 3 0`
+
+* `sequenceLength = 100` with both pattern levels available, one pattern repeated many time:
+`nbLevels = 2`, `levelType = .OnePatternManyTypes`
+   * We start from the lowest level: `patternLength = 3`, `nbPatterns = 1`, `nbOccs = 22`
+      * We obtain a sequence following exactly the same specifications than our example, for instance this time: `S = 0 0 0 0 0 0 0 0 0 0 1 2 3 0 0 1 2 3 0 0 0 1 2 3 1 2 3 0 0 0 0 1 2 1 2 3 0 0 0 0 0 0 1 2 3 1 2 3 1 2 3 3 0 1 2 3 0 0 0 1 2 3 0 0 0 0 0 0 0 0 0 0 0 0 1 2 3 0 0 1 2 3 0 0 0 0 0 0 1 2 3 2 3 0 1 2 3 2 3 0`
+   * We then jump to the higher level:  `patternLength = 30`, `nbPatterns = 1`, `nbOccs = 2`
+      * We randomly find a substring of length 30 and replace each 0 with a new symbol, for instance: `S = 0 0 0 0 0 0 0 0 0 0 1 2 3 0 0 1 2 3 0 0 0 1 2 3 1 2 3 0 0 0 0 1 2 1 2 3 0 0 0 0 0 0 1 2 3 1 2 3 1 2 3 3 0 1 2 3 0 0 0 1 2 3 0 0 4 5 6 7 8 9 10 11 12 13 1 2 3 14 15 1 2 3 16 17 18 19 20 21 1 2 3 2 3 22 1 2 3 2 3 0`
+      * For the second occurrence (the destination), we find another substring of length 30 and replace its content with the content from the source (`4 5 6 7 8 9 10 11 12 13 1 2 3 14 15 1 2 3 16 17 18 19 20 21 1 2 3 2 3 22`), for instance: `S = 0 0 0 0 0 0 0 0 0 0 1 2 3 0 0 1 2 3 0 0 0 1 2 3 1 2 3 0 0 0 0 1 2 1 2 3 0 0 0 0 0 0 1 2 3 1 2 3 4 5 6 7 8 9 10 11 12 13 1 2 3 14 16 1 2 3 16 17 18 19 20 21 1 2 3 2 3 22 15 1 2 3 16 17 18 19 20 21 1 2 3 2 3 22 1 2 3 2 3 0`.
